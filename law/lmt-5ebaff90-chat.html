@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ep11_정보 비대칭 극복</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:#e8e8e8;padding:24px 16px max(60px,calc(60px + env(safe-area-inset-bottom)));font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:anywhere;color:#1a1a1a}
+.header{max-width:375px;margin:0 auto 20px;text-align:center}
+.header h1{font-size:17px;line-height:1.45;font-weight:700;margin:0 0 14px;text-wrap:balance}
+.pair{display:flex;align-items:flex-start;justify-content:center;gap:14px;background:#fff;border-radius:14px;padding:14px 10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.who b{font-size:13.5px}
+.who span.d{font-size:11.5px;line-height:1.35;color:#666}
+.mid{align-self:center;font-size:16px;color:#9aa8b5}
+.brand{font-size:11px;color:#aaa;margin:10px 0 0}
+.av{display:inline-block;border-radius:50%;overflow:hidden;flex:none;line-height:0;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.18)}
+.av svg{display:block}
+.card{width:100%;max-width:375px;margin:0 auto 28px;background:#b2c7da;min-height:520px;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.ch{background:#fff;height:56px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid #d0d0d0}
+.ch .back{font-size:26px;color:#333;width:44px}
+.ch .t{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.ch .ic{font-size:14px;color:#333;width:44px;text-align:right}
+.cb{padding:12px 12px 16px}
+.dd{display:flex;align-items:center;gap:8px;font-size:11px;color:#6f7f8d;margin:6px 0 14px}
+.dd::before,.dd::after{content:"";flex:1;height:1px;background:#9aa8b5}
+.g{display:flex;gap:7px;margin-top:14px;align-items:flex-start}
+.g:first-of-type{margin-top:0}
+.g.c{justify-content:flex-end}
+.col{min-width:0;display:flex;flex-direction:column}
+.g.c .col{align-items:flex-end}
+.nm{font-size:11px;color:#4f5d6a;margin:0 3px 3px}
+.row{display:flex;align-items:flex-end;gap:5px;margin-top:3px;min-width:0}
+.row:first-of-type{margin-top:0}
+.b{min-width:0;max-width:248px;padding:10px 13px;text-align:left;white-space:pre-wrap}
+.g.c .b{max-width:218px}
+.g.l .b{background:#fff;border-radius:2px 12px 12px 12px;font-family:'Nanum Myeongjo','Noto Serif KR',Georgia,serif;font-size:14.5px;line-height:1.55;letter-spacing:-.2px}
+.g.c .b{background:#fee500;border-radius:12px 2px 12px 12px;font-size:14px;line-height:1.5}
+.tm{font-size:11px;color:#6f7f8d;white-space:nowrap;line-height:1.25;flex:none}
+.g.c .tm{text-align:right}
+.rd{display:block;font-size:11px;color:#c79f00;font-weight:700}
+.bd{background:#f5f5f5;border-top:1px solid #e0e0e0;text-align:center;padding:10px;font-size:12px;color:#888}
+.foot{max-width:375px;margin:6px auto 0;text-align:center;font-size:11px;line-height:1.5;color:#777}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="av-lawyer" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#D6E2F0"/><path d="M34 42L34 57Q40 61 46 57L46 42Z" fill="#F0C9A4"/><path d="M34 50Q40 54 46 50L46 57Q40 61 34 57Z" fill="#000" opacity=".08"/><path d="M6 80Q8 55 40 53Q72 55 74 80Z" fill="#1F2A44"/><path d="M31 54L40 69L49 54Z" fill="#FFFFFF"/><path d="M31 54L40 69L33 80L20 80Z" fill="#000" opacity=".22"/><path d="M49 54L40 69L47 80L60 80Z" fill="#000" opacity=".22"/><path d="M37.4 56L42.6 56L41.6 60.2L38.4 60.2Z" fill="#9B2335"/><path d="M38.4 60.2L41.6 60.2L43 73L40 77L37 73Z" fill="#9B2335"/><circle cx="26.6" cy="35" r="3" fill="#F0C9A4"/><circle cx="53.4" cy="35" r="3" fill="#F0C9A4"/><ellipse cx="40" cy="33" rx="13.5" ry="16" fill="#F0C9A4"/><path d="M25.5 33Q24 15.5 40 14.5Q56 15.5 54.5 33Q53 25.5 47 22.5Q40 25 33 22Q27 25.5 25.5 33Z" fill="#8D8F96"/><ellipse cx="34.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><ellipse cx="45.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><path d="M30.8 30.4Q34.5 28.6 38 30.2M42 30.2Q45.5 28.6 49.2 30.4" stroke="#5E5E64" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M40 36Q41.6 40.4 39.6 41" stroke="#000" opacity=".22" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M35.4 45Q40 48.6 44.6 45" stroke="#B5584A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32.5 43.4Q34 44 35.5 43.4M44.5 43.4Q46 44 47.5 43.4" stroke="#000" opacity=".12" stroke-width=".9" fill="none"/><circle cx="34.5" cy="34.5" r="5.5" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><circle cx="45.5" cy="34.5" r="5.5" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><path d="M40 34.2L40 34.2M39.2 34.2Q40 33.4 40.8 34.2" stroke="#2B2B30" stroke-width="1.2" fill="none"/><path d="M29 34L26.4 33.4M51 34L53.6 33.4" stroke="#2B2B30" stroke-width="1.1"/></symbol><symbol id="av-m40" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#EADFF3"/><path d="M34 42L34 57Q40 61 46 57L46 42Z" fill="#EEC39B"/><path d="M34 50Q40 54 46 50L46 57Q40 61 34 57Z" fill="#000" opacity=".08"/><path d="M6 80Q8 55 40 53Q72 55 74 80Z" fill="#4A5563"/><path d="M31 54L40 67L49 54Z" fill="#FFFFFF"/><path d="M31 54L40 67L34 80L21 80Z" fill="#000" opacity=".16"/><path d="M49 54L40 67L46 80L59 80Z" fill="#000" opacity=".16"/><circle cx="26.6" cy="35" r="3" fill="#EEC39B"/><circle cx="53.4" cy="35" r="3" fill="#EEC39B"/><ellipse cx="40" cy="33" rx="13.5" ry="16" fill="#EEC39B"/><path d="M25.5 33Q24 15.5 40 14.5Q56 15.5 54.5 33Q53 25.5 47 22.5Q40 25 33 22Q27 25.5 25.5 33Z" fill="#3B3532"/><ellipse cx="34.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><ellipse cx="45.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><path d="M30.8 30.4Q34.5 28.6 38 30.2M42 30.2Q45.5 28.6 49.2 30.4" stroke="#3A3236" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M40 36Q41.6 40.4 39.6 41" stroke="#000" opacity=".22" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M35.4 45Q40 48.6 44.6 45" stroke="#B5584A" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="29.2" y="30.2" width="10.4" height="8.6" rx="2.6" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><rect x="40.4" y="30.2" width="10.4" height="8.6" rx="2.6" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><path d="M39.6 33.6L40.4 33.6" stroke="#2B2B30" stroke-width="1.2"/><path d="M29.2 33L26.6 32.6M50.8 33L53.4 32.6" stroke="#2B2B30" stroke-width="1.1"/></symbol></defs></svg>
+<div class="header"><h1>ep11_정보 비대칭 극복</h1><div class="pair"><div class="who"><span class="av s64" role="img" aria-label="김민수"><svg viewBox="0 0 80 80" width="64" height="64"><use href="#av-m40"/></svg></span><b>김민수</b><span class="d">제조사 법무팀 과장</span></div><div class="mid">⇄</div><div class="who"><span class="av s64" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="64" height="64"><use href="#av-lawyer"/></svg></span><b>조변호사</b><span class="d">법률 상담</span></div></div><p class="brand">제공 : 조우성 변호사</p></div>
+<section class="card" aria-label="카톡 상담 카드 1">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 3일 목요일</div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:04</span><div class="b">금요일 오후 5시 반이었습니다. 상무님이 &quot;월요일 오전에 파트너사 대표가 오는데 계약서 검토가 급하다, 주말에 좀 봐달라&quot;고 하셨습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:10</span><div class="b">재무 상태나 분쟁 이력 자료를 먼저 달라고 했더니 &quot;다 확인했으니 문구만 봐달라, 놓치면 실적 다 날아간다&quot;고 하셨습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:15</span><div class="b">비협조적이라는 낙인이 두려워서 계약서만 보고 &quot;문구상 법적 문제 없음&quot;이라고 회신했습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">그 회신이 어떤 범위의 의견이었는지가 이 사건의 전부입니다. 문구를 봤다는 말이 회사 전체를 검증했다는 말로 읽히면, 그다음 책임은 법무팀 몫이 됩니다.</div><span class="tm">오전 9:22</span></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 2">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 3일 목요일</div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:30</span><div class="b">6개월 뒤 파트너사가 기술 유출로 30억 원을 청구했습니다. 상대는 기술분쟁 전력이 세 건이나 있었고, 경쟁사와 유사 계약도 맺은 상태였습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:36</span><div class="b">대응에 2억, 화해금 15억, 사업 중단 손실 8억이 나왔습니다. 회의에서는 &quot;법무팀 부실 검토&quot;가 원인으로 지목됐습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:41</span><div class="b">불을 꺼 준 쪽인데 왜 독박은 우리가 씁니까?</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">법리는 원래 숨긴 쪽의 책임으로 설계돼 있습니다. 서울중앙지방법원 2009. 12. 17. 선고 2009가합49792 판결도 변호사는 의뢰인이 제공한 사실관계를 전제로 검토하며, 사실관계 확인 의무는 제한적이라고 봤습니다.</div><span class="tm">오전 9:48</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:53</span><div class="b">그런데도 책임을 피하지 못한 이유는 무엇입니까?</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">서울중앙지방법원 2017. 8. 10. 선고 2017가합508029 판결은 제공 정보가 부정확해 생긴 손해에 변호사 책임을 제한적으로 인정합니다. 핵심은 그 &#x27;전제&#x27;를 문서로 남겼는가입니다. 남기지 않으면 법리가 우리를 구해 주지 않습니다.</div><span class="tm">오전 10:01</span></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 3">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 3일 목요일</div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 10:09</span><div class="b">&quot;다 확인했다&quot;는 말을 그대로 믿은 제 판단도 문제였을까요?</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">정보를 제공하는 쪽이 정확성에 책임을 진다는 원칙은 정보통신망법 제28조의 취지와도 통합니다. 다만 그 원칙은 범위를 문서에 적어 둘 때만 작동합니다.</div><span class="tm">오전 10:16</span></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">&quot;문구상 문제없음&quot;이라는 제한적 의견과 &quot;다 확인했으니 괜찮다&quot;는 포괄 보증은 전혀 다르게 취급됩니다. 전자에 범위를 박지 않으면 사후에 후자로 둔갑합니다.</div><span class="tm">오전 10:22</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 10:27</span><div class="b">그때 무엇 하나만 했어도 결과가 달라졌을까요?</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">최소 체크리스트 한 장이면 충분했습니다. 상대방 기본정보, 분쟁 이력, 재무 상태, 유사 계약, 내부 결정 경위를 적어 달라고 보내는 것만으로 이 사건의 성격이 달라집니다.</div><span class="tm">오전 10:34</span></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 4">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 3일 목요일</div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 10:42</span><div class="b">이미 지나간 일이지만, 다음 계약부터 적용할 기준을 알고 싶습니다.</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">첫째, 모든 자문에 사실관계 확인서를 받으십시오. 미제출 시 검토 불가 원칙을 함께 세워 두어야 실제로 작동합니다.</div><span class="tm">오전 10:49</span></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">둘째, &quot;급하다&quot;에는 &quot;체크리스트만 주시면 월요일 오전까지 의견 드리겠습니다&quot;로, &quot;다 확인했다&quot;에는 확인 방법과 결과의 서면 제출 요구로 답하십시오.</div><span class="tm">오전 10:55</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">김민수</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 11:00</span><div class="b">의견서에는 어떤 문구를 넣어야 합니까?</div></div>
+</div><span class="av s40" role="img" aria-label="김민수 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-m40"/></svg></span></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">&quot;제공된 사실관계가 진실하고 완전함을 전제로 하며, 다르거나 누락되면 효력을 상실합니다&quot;를 상단에 박고, &quot;문구 적정성에 한정되며 신용도·이행 가능성은 제외&quot;라 범위를 한정하십시오.</div><span class="tm">오전 11:07</span></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">어떤 전제 아래 괜찮다고 했는지를 남기는 것, 그것이 정보 비대칭의 독박에서 법무팀을 지킵니다.</div><span class="tm">오전 11:13</span></div>
+</div></div>
+</div>
+<div class="bd">작성 : 조우성 변호사</div>
+</section>
+<div class="foot">원문: ep11_정보 비대칭 극복</div></body></html>
