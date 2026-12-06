@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>#279. 해외 자회사 자금 대여와 보증의 법률적 함정</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:#e8e8e8;padding:24px 16px max(60px,calc(60px + env(safe-area-inset-bottom)));font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:anywhere;color:#1a1a1a}
+.header{max-width:375px;margin:0 auto 20px;text-align:center}
+.header h1{font-size:17px;line-height:1.45;font-weight:700;margin:0 0 14px;text-wrap:balance}
+.pair{display:flex;align-items:flex-start;justify-content:center;gap:14px;background:#fff;border-radius:14px;padding:14px 10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.who b{font-size:13.5px}
+.who span.d{font-size:11.5px;line-height:1.35;color:#666}
+.mid{align-self:center;font-size:16px;color:#9aa8b5}
+.brand{font-size:11px;color:#aaa;margin:10px 0 0}
+.av{display:inline-block;border-radius:50%;overflow:hidden;flex:none;line-height:0;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.18)}
+.av svg{display:block}
+.card{width:100%;max-width:375px;margin:0 auto 28px;background:#b2c7da;min-height:520px;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.ch{background:#fff;height:56px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid #d0d0d0}
+.ch .back{font-size:26px;color:#333;width:44px}
+.ch .t{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.ch .ic{font-size:14px;color:#333;width:44px;text-align:right}
+.cb{padding:12px 12px 16px}
+.dd{display:flex;align-items:center;gap:8px;font-size:11px;color:#6f7f8d;margin:6px 0 14px}
+.dd::before,.dd::after{content:"";flex:1;height:1px;background:#9aa8b5}
+.g{display:flex;gap:7px;margin-top:14px;align-items:flex-start}
+.g:first-of-type{margin-top:0}
+.g.c{justify-content:flex-end}
+.col{min-width:0;display:flex;flex-direction:column}
+.g.c .col{align-items:flex-end}
+.nm{font-size:11px;color:#4f5d6a;margin:0 3px 3px}
+.row{display:flex;align-items:flex-end;gap:5px;margin-top:3px;min-width:0}
+.row:first-of-type{margin-top:0}
+.b{min-width:0;max-width:248px;padding:10px 13px;text-align:left;white-space:pre-wrap}
+.g.c .b{max-width:218px}
+.g.l .b{background:#fff;border-radius:2px 12px 12px 12px;font-family:'Nanum Myeongjo','Noto Serif KR',Georgia,serif;font-size:14.5px;line-height:1.55;letter-spacing:-.2px}
+.g.c .b{background:#fee500;border-radius:12px 2px 12px 12px;font-size:14px;line-height:1.5}
+.tm{font-size:11px;color:#6f7f8d;white-space:nowrap;line-height:1.25;flex:none}
+.g.c .tm{text-align:right}
+.rd{display:block;font-size:11px;color:#c79f00;font-weight:700}
+.bd{background:#f5f5f5;border-top:1px solid #e0e0e0;text-align:center;padding:10px;font-size:12px;color:#888}
+.foot{max-width:375px;margin:6px auto 0;text-align:center;font-size:11px;line-height:1.5;color:#777}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="av-lawyer" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#D6E2F0"/><path d="M34 42L34 57Q40 61 46 57L46 42Z" fill="#F0C9A4"/><path d="M34 50Q40 54 46 50L46 57Q40 61 34 57Z" fill="#000" opacity=".08"/><path d="M6 80Q8 55 40 53Q72 55 74 80Z" fill="#1F2A44"/><path d="M31 54L40 69L49 54Z" fill="#FFFFFF"/><path d="M31 54L40 69L33 80L20 80Z" fill="#000" opacity=".22"/><path d="M49 54L40 69L47 80L60 80Z" fill="#000" opacity=".22"/><path d="M37.4 56L42.6 56L41.6 60.2L38.4 60.2Z" fill="#9B2335"/><path d="M38.4 60.2L41.6 60.2L43 73L40 77L37 73Z" fill="#9B2335"/><circle cx="26.6" cy="35" r="3" fill="#F0C9A4"/><circle cx="53.4" cy="35" r="3" fill="#F0C9A4"/><ellipse cx="40" cy="33" rx="13.5" ry="16" fill="#F0C9A4"/><path d="M25.5 33Q24 15.5 40 14.5Q56 15.5 54.5 33Q53 25.5 47 22.5Q40 25 33 22Q27 25.5 25.5 33Z" fill="#8D8F96"/><ellipse cx="34.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><ellipse cx="45.5" cy="34.5" rx="1.5" ry="1.9" fill="#2A2A2E"/><path d="M30.8 30.4Q34.5 28.6 38 30.2M42 30.2Q45.5 28.6 49.2 30.4" stroke="#5E5E64" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M40 36Q41.6 40.4 39.6 41" stroke="#000" opacity=".22" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M35.4 45Q40 48.6 44.6 45" stroke="#B5584A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32.5 43.4Q34 44 35.5 43.4M44.5 43.4Q46 44 47.5 43.4" stroke="#000" opacity=".12" stroke-width=".9" fill="none"/><circle cx="34.5" cy="34.5" r="5.5" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><circle cx="45.5" cy="34.5" r="5.5" fill="#fff" fill-opacity=".12" stroke="#2B2B30" stroke-width="1.3"/><path d="M40 34.2L40 34.2M39.2 34.2Q40 33.4 40.8 34.2" stroke="#2B2B30" stroke-width="1.2" fill="none"/><path d="M29 34L26.4 33.4M51 34L53.6 33.4" stroke="#2B2B30" stroke-width="1.1"/></symbol></defs></svg>
+<div class="header"><h1>#279. 해외 자회사 자금 대여와 보증의 법률적 함정</h1><div class="pair"><div class="who"><b>법무담당자</b><span class="d">중소기업 법무 담당</span></div><div class="mid">⇄</div><div class="who"><span class="av s64" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="64" height="64"><use href="#av-lawyer"/></svg></span><b>조변호사</b><span class="d">법률 상담</span></div></div><p class="brand">제공 : 조우성 변호사</p></div>
+<section class="card" aria-label="카톡 상담 카드 1">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 4일 금요일</div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:14</span><div class="b">본사가 해외 자회사의 운영 자금을 빌려주거나 그 대출에 대해 지급 보증을 서는 것은 그룹 경영에서 흔한 일이다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">현지 법인장이 자금이 들어올 때까지 본사가 먼저 넣어 달라고 급하게 요청하면, 그룹 내 거래라는 생각에 절차는 뒷전으로 밀리기 십상이다.</div><span class="tm">오전 9:17</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:20</span><div class="b">그런데 이 지원 속에는 외환거래법과 상법상 이사회 자기거래의 쟁점이 숨어 있다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">자본 잠식 상태인 자회사에 무분별하게 자금을 지원했다가는 본사 이사들이 배임죄로 기소될 수 있고, 적법한 신고 없이 보증을 섰다가는 외환 관리 법령 위반으로 외환 거래가 중단되는 제재까지 받을 수 있다.</div><span class="tm">오전 9:23</span></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 2">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 4일 금요일</div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:26</span><div class="b">상식적으로는 어차피 내 자회사인데 우리 돈을 빌려주는 것이 법 문제가 될 리가 있나 하는 생각이 들기 쉽다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">그러나 법의 시선은 다르다.</div><span class="tm">오전 9:29</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:32</span><div class="b">자회사는 모회사와 별개의 인격체이며, 대여는 계약으로, 보증은 우발 채무의 부담으로 각각 독립적으로 평가된다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">무이자나 지나치게 낮은 금리의 대여는 증여나 부당 지원으로 평가될 수 있는데, 거래 조건의 공정성을 문서로 증명하지 못하면 이사회 결정의 정당성을 설명할 길이 사라진다.</div><span class="tm">오전 9:35</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:38</span><div class="b">자금 지원의 함정은 법리들이 촘촘하게 연결되어 있다는 데 있다.</div></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 3">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 4일 금요일</div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">자본 잠식 상태의 자회사에 지원하는 자금은 회수 가능성이 낮은 거래가 되고, 그런 결정은 이사 개인의 임무 위배 여부, 나아가 배임죄 성립 여부로 이어진다.</div><span class="tm">오전 9:41</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:44</span><div class="b">같은 거래가 상법상 이사회 자기거래의 틀에 들어오면 의사결정 절차가 더욱 엄격해진다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">보증을 설 때는 거래 규모와 방법에 따라 적법한 신고 없이는 외환 관리 법령 위반이 될 수 있고, 이것 하나로 회사의 외환 거래 전체가 중단되는 제재까지 감수해야 한다.</div><span class="tm">오전 9:47</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:50</span><div class="b">자금을 지원하기 전에 자회사의 회생 가능성과 지원의 비즈니스적 필요성을 객관적인 보고서로 남겨야 한다.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">보고서는 이사회 판단과 책임 방어의 근거가 된다.</div><span class="tm">오전 9:53</span></div>
+</div></div>
+</div>
+</section>
+<section class="card" aria-label="카톡 상담 카드 4">
+<div class="ch"><span class="back">‹</span><span class="t"><span class="av s28" role="img" aria-label="조변호사"><svg viewBox="0 0 80 80" width="28" height="28"><use href="#av-lawyer"/></svg></span><span>조변호사 상담</span></span><span class="ic">⋮</span></div>
+<div class="cb" role="log">
+<div class="dd">2026년 12월 4일 금요일</div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 9:56</span><div class="b">본사가 받는 이자율이 시장 금리 수준인지 확인하고, 무이자 또는 지나치게 낮은 금리가 되지 않도록 거래 조건의 공정성을 문서로 증명하라.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">대여는 계약서를 작성하고 이자와 상환 일정을 명확히 하며 담보 설정까지 검토하고, 회수가 어려워질 경우에 대비한 손실 흡수 방안도 미리 설계해 두어야 한다.</div><span class="tm">오전 9:59</span></div>
+</div></div>
+<div class="g c"><div class="col"><div class="nm">법무담당자</div>
+<div class="row"><span class="tm"><span class="rd">1</span>오전 10:02</span><div class="b">이전 가격, 원천징수, 과세 문제는 국가마다 다르므로 현지 세무 전문가와 함께 검토하라.</div></div>
+</div></div>
+<div class="g l"><span class="av s40" role="img" aria-label="조변호사 아바타"><svg viewBox="0 0 80 80" width="40" height="40"><use href="#av-lawyer"/></svg></span><div class="col"><div class="nm">조변호사</div>
+<div class="row"><div class="b">그룹의 돈이 국경을 넘는 순간 모든 국가의 규칙을 동시에 만족시킬 때, 비로소 자산은 안전해진다.</div><span class="tm">오전 10:05</span></div>
+</div></div>
+</div>
+<div class="bd">작성 : 조우성 변호사</div>
+</section>
+<div class="foot">원문: #279. 해외 자회사 자금 대여와 보증의 법률적 함정</div></body></html>
